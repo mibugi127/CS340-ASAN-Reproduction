@@ -30,9 +30,10 @@ AddressSanitizer ATC 2012 paper.
 ## Repository Information
 - Starting code / reference: LLVM/Clang AddressSanitizer implementation (stock `-fsanitize=address`)
 - Recorded original commit: N/A (using stock compiler instrumentation)
-- List of modified files: `Makefile`, `scripts/`, `experiments/perf/heap.c`
+- List of modified files: `Makefile`, `scripts/` (all `.sh`, `.py` scripts), `experiments/bugs/`, `experiments/perf/`
 
 ## Artifacts and Screenshots
+- **Presentation slides:** `doc/presentation/AddressSanitizer_Presentation.pdf` (and `.pptx` source).
 - **Final report:** `docs/report.pdf` (6 pages) and its editable source `docs/report.docx`.
 - **Bug detection screenshots:** four ASan reports in `docs/images/`
   (double-free, heap overflow, stack overflow, use-after-free).
@@ -50,9 +51,8 @@ AddressSanitizer ATC 2012 paper.
 | Performance measurements | WSL2, Ubuntu 26.04, x86-64 | Ubuntu clang 21.1.8 |
 
 ### Dependencies
-- `clang` with AddressSanitizer support
-- `make`
 - `python3` (for the measurement and plotting scripts)
+- `pandas`, `matplotlib`, `numpy` (for data processing and plotting)
 - `matplotlib` (plot script only)
 - Git
 
