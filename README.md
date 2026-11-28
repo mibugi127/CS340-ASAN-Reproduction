@@ -99,6 +99,21 @@ results/summary.md
 
 Set `REPEATS=5` to change the number of measured runs.
 
+### 5b. Repeat on another machine
+To collect the same measurements on a second machine without overwriting the
+first set, tag the run with `PLATFORM`:
+
+```bash
+make clean && make && make base
+PLATFORM=macos python3 scripts/run_bench.py   # or PLATFORM=wsl2
+```
+
+This writes `results/macos_timing.csv`, `results/macos_heap.csv` and, when the
+platform exposes it, `results/macos_stack.csv`. The stack probe reads
+`/proc/self/status`, so on macOS the stack files are skipped instead of
+recording a meaningless number.
+
+
 ### 6. Regenerate the comparison chart
 ```bash
 python3 scripts/plot_overhead.py
