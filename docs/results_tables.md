@@ -40,5 +40,5 @@ ASan's quarantine and the shadow of the touched pages becomes resident.
 | Claim | Paper | Ours | Note |
 |---|---|---|---|
 | C1 runtime | 73% | +39% | Micro-benchmarks; `loop` is compute-bound and dilutes the average |
-| C2 memory | 3.37x | 3.39x | Measured on the heap-churn workload |
+| C2 memory | 3.37x (VmPeak) | 3.39x (RSS) | Heap-churn workload; different counter, same order |
 | C3 stack | largely unaffected | 0% | Consistent |

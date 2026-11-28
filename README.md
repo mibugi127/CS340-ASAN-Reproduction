@@ -127,7 +127,7 @@ docker run -it --rm asan-repro
 | Claim | Paper | Ours | Status |
 |---|---|---|---|
 | C1 runtime | 73% | +39% | Same order of magnitude |
-| C2 memory | 3.37x | 3.39x (heap-churn) | Reproduced |
+| C2 memory | 3.37x (VmPeak) | 3.39x (RSS, heap-churn) | Same order; different counter |
 | C3 stack | largely unaffected | 0% change | Reproduced |
 
 See `docs/analysis_discrepancies.md` for why C1 is lower than the paper's value.
