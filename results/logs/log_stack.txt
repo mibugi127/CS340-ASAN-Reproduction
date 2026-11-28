@@ -1,6 +1,6 @@
 [Stack Probe Test Log]
 Testing C3 (Stack Memory Impact)
-Environment: macOS (Apple Silicon)
+Environment: WSL2 Ubuntu
 
 Executing experiments/perf/stack_probe.c ...
 

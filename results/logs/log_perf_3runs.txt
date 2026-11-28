@@ -1,5 +1,5 @@
 [Performance Test Log - 3 Runs Raw Data]
-Environment: macOS (Apple Silicon)
+Environment: WSL2 Ubuntu
 
 Run 1
 --- timing.csv ---
