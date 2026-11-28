@@ -66,4 +66,4 @@ uses a fixed 16 × 64 byte buffer, so a 0% change is expected rather than surpri
 |---|---|---|---|
 | C1 runtime | 73% | 39% | Same order of magnitude; difference explained by workload mix |
 | C2 memory | 3.37x (VmPeak) | 3.39x (RSS, heap-churn) | Same order of magnitude; the counters differ |
-| C3 stack | largely unaffected | 0% change | Reproduced |
+| C3 stack | largely unaffected | 0% change | Consistent (one small probe) |

@@ -13,7 +13,7 @@
 | 1240036451 | 谭蕊| @TANRUI94 |
 
 ## Project Overview
-This project reproduces core performance and bug-detection claims from the
+This project tests core performance and bug-detection claims from the
 AddressSanitizer ATC 2012 paper.
 
 ## Claims Under Test (Based on Plan B)
@@ -87,7 +87,7 @@ Expected output: an `ERROR: AddressSanitizer: heap-buffer-overflow` report, exit
 bash scripts/run_all.sh
 ```
 The script runs the bug demos, then measures `loop`, `matrix`, `sort` and `heap`
-(one warm-up run discarded, three measured runs each), and writes:
+(one warm-up run discarded, then `RUNS` measured runs each; the recorded data used seven), and writes:
 
 ```
 results/timing.csv
@@ -96,7 +96,10 @@ results/stack.csv
 results/summary.md
 ```
 
-Set `REPEATS=5` to change the number of measured runs.
+The number of measured runs is controlled by `RUNS` (default 3):
+```bash
+RUNS=7 bash scripts/run_all.sh
+```
 
 ### 5b. Repeat a run without overwriting the recorded data
 Tag the run with `PLATFORM` so the CSV files get a prefix:
@@ -117,7 +120,20 @@ python3 scripts/plot_overhead.py
 ```
 Writes `docs/figures/overhead_bar.png`.
 
-### 7. Docker (optional)
+### 7. Reproduce the VmPeak observation
+The paper measured memory overhead through VmPeak. A modern ASan makes that counter
+unusable, which the probe shows directly:
+
+```bash
+make && make base
+./build/perf_base/vmpeak_probe_base    # VmPeak around 35 MB
+./build/perf/vmpeak_probe              # VmPeak around 20 TB
+```
+
+The probe allocates, touches and frees 32 MB and then prints `VmPeak` and `VmHWM` from
+`/proc/self/status`. See `docs/analysis_discrepancies.md` for what this means for C2.
+
+### 8. Docker (optional)
 ```bash
 docker build -t asan-repro .
 docker run -it --rm asan-repro
@@ -126,8 +142,8 @@ docker run -it --rm asan-repro
 ## Results at a Glance
 | Claim | Paper | Ours | Status |
 |---|---|---|---|
-| C1 runtime | 73% | +39% | Same order of magnitude |
+| C1 runtime | 73% | +39% | Same order; not numerically reproduced |
 | C2 memory | 3.37x (VmPeak) | 3.39x (RSS, heap-churn) | Same order; different counter |
-| C3 stack | largely unaffected | 0% change | Reproduced |
+| C3 stack | largely unaffected | 0% change | Consistent (one small probe) |
 
 See `docs/analysis_discrepancies.md` for why C1 is lower than the paper's value.

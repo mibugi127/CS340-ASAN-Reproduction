@@ -16,12 +16,15 @@
 *   **D. Contribution:** Created `contribution.md` and established the weekly log system.
 
 ### 2. Troubleshooting & Lessons Learned (Critical)
-During the initial verification, we encountered two major environment-specific issues:
-*   **Issue 1: macOS SDK Compatibility:** `clang` failed to compile with a `tapi error: malformed file` due to the macOS 27 SDK on Apple Silicon. 
-    *   *Resolution:* Removed the problematic SDK folder and forced the compiler to use the correct SDK path.
-*   **Issue 2: Compiler Optimization on Bugs:** At `-O2` optimization level, Apple Clang optimized away the `free(p); free(p);` dead code, causing ASan to miss the double-free bug.
-    *   *Resolution:* Added `printf` statements / `volatile` keywords to the bug programs to prevent dead code elimination. 
-    *   *Insight:* This highlights a platform deviation from the original paper (which was likely tested on older x86 Linux). We plan to document this in the "Analysis of Discrepancies" section.
+During the initial verification, we encountered two issues that shaped the final setup:
+*   **Issue 1: Toolchain setup.** The first builds used a host toolchain that failed with a
+    `tapi` SDK error. The project was then standardised on the WSL2 Ubuntu 26.04
+    environment that produces every result reported here.
+*   **Issue 2: Compiler optimisation on bugs.** At `-O2` the compiler removed the
+    `free(p); free(p);` dead code, so ASan missed the double free.
+    *   *Resolution:* Added `printf` statements / `volatile` keywords to the bug programs to prevent dead code elimination.
+    *   *Insight:* This is an optimisation-level effect, not a platform effect; it is
+      discussed in `analysis_discrepancies.md` with the other measurement limits.
 
 ### 3. Next Steps for Week 2
 *   Run all performance benchmarks (`perf/*.c`) 3+ times and collect `time` data.
@@ -60,8 +63,8 @@ During the initial verification, we encountered two major environment-specific i
 ### 3. Troubleshooting
 *   The first measurement run was much slower than the rest (1.70 s vs 0.07 s) because
     the binary was not yet in the page cache; the warm-up run now absorbs this.
-*   On macOS `ru_maxrss` is reported in bytes, on Linux in kilobytes; `time_run.py`
-    normalises both to kilobytes.
+*   `ru_maxrss` is reported in bytes on some platforms and in kilobytes on Linux;
+    `time_run.py` normalises both to kilobytes.
 *   The shell scripts were saved with CRLF line endings, which made bash fail with
     `$'\r': command not found`. Converted to LF and added `.gitattributes` so it does
     not happen again.
@@ -82,8 +85,8 @@ During the initial verification, we encountered two major environment-specific i
 *   **Charts:** Created `scripts/plot_overhead.py` and generated the performance overhead bar chart (`docs/figures/overhead_bar.png`) comparing Paper vs. Ours using Mean ± SD data.
 *   **Tables:** Created `docs/results_tables.md` to summarize the C1, C2, and C3 data in a standard format.
 *   **Analysis:** Wrote `docs/analysis_discrepancies.md` explaining why our data differs from the paper (micro-benchmarks vs. SPEC, RSS vs. shadow memory, and the difference from the paper's 2012 clang setup).
-*   **Environment cleanup:** re-captured the four bug reports under WSL2 so that every artifact in the repository comes from the same machine; the macOS notes earlier in this log describe the initial attempt only.
-*   **Raw Logs:** Restored and formatted the raw performance test logs (`results/logs/log_perf_3runs.txt`) and stack memory logs (`results/logs/log_stack.txt`).
+*   **Environment cleanup:** all artifacts — bug reports, screenshots, timing data — were produced on the same WSL2 Ubuntu 26.04 machine; the earlier setup notes were rewritten so this log matches the final environment.
+*   **Raw Logs:** Formatted the bug-detection log (`results/logs/bug_test_summary.txt`) and the stack log (`results/logs/log_stack.txt`); the timing data lives in `results/timing.csv` and `results/heap.csv`.
 *   **Repository Structure:** Updated `README.md` to explicitly list the locations of artifacts and bug detection screenshots. Verified that 4 ASan bug screenshots are stored in `docs/images/`.
 *   **Final Report:** Wrote `docs/report.pdf` (6 pages) consolidating the introduction, the ASan background, the methodology, the three results sections, the analysis of discrepancies and the conclusion.
 

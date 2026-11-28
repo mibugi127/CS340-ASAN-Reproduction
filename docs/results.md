@@ -110,8 +110,6 @@ although it is a weak test because the stack usage is tiny to begin with.
 - **Micro-benchmarks instead of SPEC CPU2006.** Three hand-written kernels cannot
   cover the SPEC distribution, so the equal-weight mean depends on which kernels are
   included; the platform does not change this.
-- **Micro-benchmark mix.** Three kernels cannot cover the SPEC distribution, and the
-  equal-weight mean depends on which kernels are included.
 - **RSS cannot see virtual shadow memory** — the reason the small benchmarks show 1x.
 - **VmPeak cannot be reproduced.** A modern ASan reserves about 20 TB of virtual
   shadow, so the paper's counter is unusable and C2 is compared through RSS.
@@ -122,10 +120,11 @@ although it is a weak test because the stack usage is tiny to begin with.
 
 ## 4.6 Conclusion
 
-- **C1 (runtime):** +39% average slowdown against the paper's 73% — same order of
-  magnitude, and the per-program pattern (memory-heavy code pays more) matches.
+- **C1 (runtime):** +39% average slowdown against the paper's 73% — not numerically
+  reproduced, but the same order of magnitude, and the per-program pattern
+  (memory-heavy code pays more) matches.
 - **C2 (memory):** 1.10x resident on the small kernels, and **3.39x** resident on a
   heap-churn workload — the same order of magnitude as the paper's 3.37x, with a
   different counter (VmPeak in the paper, RSS here).
 - **C3 (stack):** no change (132 kB in both modes), consistent with the paper's claim
-  that stack memory is largely unaffected.
+  that stack memory is largely unaffected, although one small probe is a weak test.

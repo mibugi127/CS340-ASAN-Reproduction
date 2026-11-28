@@ -1,4 +1,4 @@
-# Week 2 results
+# Results summary
 
 Wall time and peak RSS, averaged over the runs in `results/timing.csv`.
 

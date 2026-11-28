@@ -30,7 +30,7 @@ def main():
     rows = read_timing()
     progs = sorted({r["program"] for r in rows})
 
-    lines = ["# Week 2 results", "",
+    lines = ["# Results summary", "",
              "Wall time and peak RSS, averaged over the runs in `results/timing.csv`.", "",
              "| program | time native (s) | time ASan (s) | slowdown | memory native (MB) | memory ASan (MB) | memory ratio |",
              "|---|---|---|---|---|---|---|"]
