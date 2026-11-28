@@ -7,16 +7,16 @@ claims, report our value and the paper's, and explain the difference.
 
 | | Value |
 |---|---|
-| Ours | **+52%** average slowdown (1.52x) |
+| Ours | **+39%** average slowdown (1.39x) |
 | Paper | **+73%** average slowdown (1.73x) |
 
 The direction and the order of magnitude match; the gap comes from the workload mix.
 
 1. **Workload size and mix.** We used three micro-benchmarks (`loop`, `matrix`, `sort`).
-   `loop` is compute-bound and pays only +9%, which pulls our average down. SPEC CPU2006
+   `loop` is compute-bound and pays only +8%, which pulls our average down. SPEC CPU2006
    contains more memory-heavy code, so its average is higher.
-2. **Per-benchmark spread.** Our three ratios are 1.09x, 2.04x and 1.44x (standard
-   deviation 0.39x), so the average depends strongly on which kernels are included.
+2. **Per-benchmark spread.** Our three ratios are 1.08x, 1.85x and 1.25x (standard
+   deviation 0.34x), so the average depends strongly on which kernels are included.
    The paper averages 18 programs.
 3. **Platform and compiler.** Performance numbers were measured under WSL2 (Ubuntu,
    x86-64, recent clang). The paper used clang 3.x on x86-64 Linux in 2012; code
@@ -26,7 +26,7 @@ The direction and the order of magnitude match; the gap comes from the workload 
 
 | | Value |
 |---|---|
-| Ours, small kernels | **1.05x** |
+| Ours, small kernels | **1.10x** |
 | Ours, heap-churn workload | **3.39x** |
 | Paper | **3.37x** |
 
@@ -60,6 +60,6 @@ uses a fixed 16 × 64 byte buffer, so a 0% change is expected rather than surpri
 
 | Claim | Paper | Ours | Verdict |
 |---|---|---|---|
-| C1 runtime | 73% | 52% | Same order of magnitude; difference explained by workload mix |
+| C1 runtime | 73% | 39% | Same order of magnitude; difference explained by workload mix |
 | C2 memory | 3.37x | 3.39x (heap-churn) | Reproduced once the workload allocates enough |
 | C3 stack | largely unaffected | 0% change | Reproduced |

@@ -5,7 +5,7 @@ import sys
 
 BENCHMARKS = ["loop", "matrix", "sort"]
 WARMUP = 1
-RUNS = 3
+RUNS = int(os.environ.get("RUNS", "3"))
 
 # Set PLATFORM=wsl2 or PLATFORM=macos so runs from different machines stay apart.
 PLATFORM = os.environ.get("PLATFORM", "").strip()

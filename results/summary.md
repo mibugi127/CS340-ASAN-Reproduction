@@ -4,12 +4,12 @@ Wall time and peak RSS, averaged over the runs in `results/timing.csv`.
 
 | program | time native (s) | time ASan (s) | slowdown | memory native (MB) | memory ASan (MB) | memory ratio |
 |---|---|---|---|---|---|---|
-| loop | 0.18 ¡À 0.00 | 0.20 ¡À 0.02 | +9% | 11.6 ¡À 0.0 | 11.6 ¡À 0.0 | 1.00x |
-| matrix | 0.03 ¡À 0.01 | 0.07 ¡À 0.01 | +104% | 11.7 ¡À 0.0 | 11.6 ¡À 0.1 | 0.99x |
-| sort | 0.11 ¡À 0.00 | 0.15 ¡À 0.03 | +44% | 11.6 ¡À 0.1 | 13.4 ¡À 0.2 | 1.16x |
+| loop | 0.20 Â± 0.00 | 0.22 Â± 0.00 | +8% | 11.7 Â± 0.1 | 11.8 Â± 0.0 | 1.01x |
+| matrix | 0.25 Â± 0.01 | 0.46 Â± 0.02 | +85% | 24.6 Â± 0.0 | 28.0 Â± 0.0 | 1.14x |
+| sort | 0.12 Â± 0.01 | 0.15 Â± 0.01 | +25% | 11.8 Â± 0.1 | 13.7 Â± 0.1 | 1.17x |
 
-**Average slowdown: +52%** (paper: 73%).
-**Average memory ratio: 1.05x** (paper: 3.37x).
+**Average slowdown: +39%** (paper: 73%).
+**Average memory ratio: 1.10x** (paper: 3.37x).
 
 ## Heap-churn experiment (Claim 2)
 
@@ -19,9 +19,13 @@ for the touched pages becomes resident.
 
 | run | native RSS (MB) | ASan RSS (MB) | ratio |
 |---|---|---|---|
-| 1 | 33.4 | 113.2 | 3.39x |
-| 2 | 33.4 | 113.2 | 3.39x |
-| 3 | 33.4 | 113.3 | 3.39x |
+| 1 | 33.4 | 113.3 | 3.39x |
+| 2 | 33.4 | 113.0 | 3.38x |
+| 3 | 33.4 | 113.2 | 3.39x |
+| 4 | 33.4 | 113.2 | 3.39x |
+| 5 | 33.4 | 113.2 | 3.39x |
+| 6 | 33.4 | 113.2 | 3.39x |
+| 7 | 33.4 | 113.3 | 3.39x |
 
 Mean ratio: **3.39x** (paper: 3.37x).
 

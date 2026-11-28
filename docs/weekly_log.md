@@ -48,12 +48,12 @@ During the initial verification, we encountered two major environment-specific i
 ### 2. Measurements
 | benchmark | native (s) | ASan (s) | slowdown | native RSS (MB) | ASan RSS (MB) | ratio |
 |---|---|---|---|---|---|---|
-| loop | 0.18 | 0.20 | +9% | 11.6 | 11.6 | 1.00x |
-| matrix | 0.03 | 0.07 | +104% | 11.7 | 11.6 | 0.99x |
-| sort | 0.11 | 0.15 | +44% | 11.6 | 13.4 | 1.16x |
+| loop | 0.20 | 0.22 | +8% | 11.7 | 11.8 | 1.01x |
+| matrix | 0.25 | 0.46 | +85% | 24.6 | 28.0 | 1.14x |
+| sort | 0.12 | 0.15 | +25% | 11.8 | 13.7 | 1.17x |
 
-*   Average slowdown: **+52%** (paper: 73%)
-*   Average memory ratio on the small kernels: **1.05x** (paper: 3.37x)
+*   Average slowdown: **+39%** (paper: 73%)
+*   Average memory ratio on the small kernels: **1.10x** (paper: 3.37x)
 *   Heap-churn experiment (3 x 32 MB): 33.4 MB -> 113.2 MB = **3.39x** (paper: 3.37x)
 *   VmStk: native 132 kB, ASan 132 kB (+0.0%)
 

@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-#define N 500
+#define N 1000
 
 static double a[N][N], b[N][N], c[N][N];
 

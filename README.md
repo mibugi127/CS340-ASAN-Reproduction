@@ -126,7 +126,7 @@ docker run -it --rm asan-repro
 ## Results at a Glance
 | Claim | Paper | Ours | Status |
 |---|---|---|---|
-| C1 runtime | 73% | +52% | Same order of magnitude |
+| C1 runtime | 73% | +39% | Same order of magnitude |
 | C2 memory | 3.37x | 3.39x (heap-churn) | Reproduced |
 | C3 stack | largely unaffected | 0% change | Reproduced |
 

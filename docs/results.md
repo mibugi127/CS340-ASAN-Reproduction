@@ -11,29 +11,29 @@
 - **Benchmarks:** `loop` (compute-bound, 100M iterations), `matrix` (500 × 500 double
   multiplication, about 6 MB of data), `sort` (`qsort` on 1,000,000 integers),
   `heap` (allocates, touches and frees three 32 MB blocks), and `stack_probe`.
-- **Runs:** one warm-up run discarded, then 3 measured runs per configuration.
+- **Runs:** one warm-up run discarded, then 7 measured runs per configuration.
 - **ASan options:** `ASAN_OPTIONS=detect_leaks=0`.
 
 ## 4.2 Claim 1: runtime overhead (paper: 73% average slowdown)
 
 | benchmark | native (s) | ASan (s) | slowdown |
 |---|---|---|---|
-| loop | 0.18 ± 0.00 | 0.20 ± 0.02 | +9% |
-| matrix | 0.03 ± 0.01 | 0.07 ± 0.01 | +104% |
-| sort | 0.11 ± 0.00 | 0.15 ± 0.03 | +44% |
-| **average** | | | **+52%** |
+| loop | 0.20 ± 0.00 | 0.22 ± 0.00 | +8% |
+| matrix | 0.25 ± 0.01 | 0.46 ± 0.02 | +85% |
+| sort | 0.12 ± 0.01 | 0.15 ± 0.01 | +25% |
+| **average** | | | **+39%** |
 
-Measured average: **+52%** (paper: 73%).
+Measured average: **+39%** (paper: 73%).
 
 Discussion. The average is in the same range as the paper, and the per-program
 pattern is the one the paper describes:
 
-- `loop` is compute-bound and performs almost no memory accesses, so it pays only 9%.
+- `loop` is compute-bound and performs almost no memory accesses, so it pays only 8%.
   ASan instruments loads and stores, and there are very few of them here.
-- `matrix` is the most memory-intensive program (125 million accesses over 6 MB) and
-  pays the most: +104%, close to the paper's worst benchmarks (perlbench 2.60x,
+- `matrix` is the most memory-intensive program (about 10^9 multiply-adds over 24 MB)
+  and pays the most: +85%, close to the paper's worst benchmarks (perlbench 2.60x,
   xalancbmk 2.67x).
-- `sort` sits in between (+44%): comparisons and swaps go through memory, but the
+- `sort` sits in between (+25%): comparisons and swaps go through memory, but the
   4 MB array fits in cache, so the check is cheap relative to the comparison.
 
 The gap to the paper's 73% comes from the workload mix: SPEC CPU2006 contains more
@@ -46,10 +46,10 @@ overhead grows with memory-access density — is reproduced.
 
 | benchmark | native RSS (MB) | ASan RSS (MB) | ratio |
 |---|---|---|---|
-| loop | 11.6 ± 0.0 | 11.6 ± 0.0 | 1.00x |
-| matrix | 11.7 ± 0.0 | 11.6 ± 0.1 | 0.99x |
-| sort | 11.6 ± 0.1 | 13.4 ± 0.2 | 1.16x |
-| **average** | | | **1.05x** |
+| loop | 11.7 ± 0.1 | 11.8 ± 0.1 | 1.01x |
+| matrix | 24.6 ± 0.0 | 28.0 ± 0.0 | 1.14x |
+| sort | 11.8 ± 0.1 | 13.7 ± 0.1 | 1.17x |
+| **average** | | | **1.10x** |
 
 On these programs the ratio is about 1x, which is **not** a contradiction of the
 paper. Two effects hide the overhead:
@@ -99,8 +99,8 @@ although it is a weak test because the stack usage is tiny to begin with.
 
 - **Micro-benchmarks instead of SPEC CPU2006.** Absolute numbers are not comparable;
   only direction and order of magnitude.
-- **Short runtimes.** `matrix` takes about 30 ms natively, close to timer noise; the
-  standard deviation on its slowdown is the largest of the three.
+- **Micro-benchmark mix.** Three kernels cannot cover the SPEC distribution, and the
+  equal-weight mean depends on which kernels are included.
 - **RSS cannot see virtual shadow memory** — the reason the small benchmarks show 1x.
 - **Micro-benchmarks.** The kernels are small compared with SPEC, so the numbers
   bound the mechanism rather than the paper's exact values.
@@ -111,9 +111,9 @@ although it is a weak test because the stack usage is tiny to begin with.
 
 ## 4.6 Conclusion
 
-- **C1 (runtime):** +52% average slowdown against the paper's 73% — same order of
+- **C1 (runtime):** +39% average slowdown against the paper's 73% — same order of
   magnitude, and the per-program pattern (memory-heavy code pays more) matches.
-- **C2 (memory):** 1.05x on the small kernels, but **3.39x** on a heap-churn workload
+- **C2 (memory):** 1.10x on the small kernels, but **3.39x** on a heap-churn workload
   that allocates like SPEC — almost exactly the paper's 3.37x. The first number shows
   the limit of small benchmarks, the second reproduces the claim.
 - **C3 (stack):** no change (132 kB in both modes), consistent with the paper's claim
