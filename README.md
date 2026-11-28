@@ -47,8 +47,7 @@ AddressSanitizer ATC 2012 paper.
 ### Tested environments
 | Purpose | System | Compiler |
 |---|---|---|
-| Bug detection screenshots | macOS 26.6.2, Apple Silicon (arm64) | Apple clang 21.0.0 |
-| Performance measurements | WSL2, Ubuntu 26.04, x86-64 | Ubuntu clang 21.1.8 |
+| All experiments (bug reports and measurements) | WSL2, Ubuntu 26.04, x86-64 | Ubuntu clang 21.1.8 |
 
 ### Dependencies
 - `python3` (for the measurement and plotting scripts)
@@ -99,19 +98,17 @@ results/summary.md
 
 Set `REPEATS=5` to change the number of measured runs.
 
-### 5b. Repeat on another machine
-To collect the same measurements on a second machine without overwriting the
-first set, tag the run with `PLATFORM`:
+### 5b. Repeat a run without overwriting the recorded data
+Tag the run with `PLATFORM` so the CSV files get a prefix:
 
 ```bash
 make clean && make && make base
-PLATFORM=macos python3 scripts/run_bench.py   # or PLATFORM=wsl2
+PLATFORM=rerun python3 scripts/run_bench.py
 ```
 
-This writes `results/macos_timing.csv`, `results/macos_heap.csv` and, when the
-platform exposes it, `results/macos_stack.csv`. The stack probe reads
-`/proc/self/status`, so on macOS the stack files are skipped instead of
-recording a meaningless number.
+This writes `results/rerun_timing.csv`, `results/rerun_heap.csv` and
+`results/rerun_stack.csv`. The stack probe reads `/proc/self/status`, so the
+stack file is only produced on Linux.
 
 
 ### 6. Regenerate the comparison chart

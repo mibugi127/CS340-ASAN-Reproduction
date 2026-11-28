@@ -40,9 +40,9 @@ This looked like a failure at first, and it is the most instructive discrepancy.
    like a SPEC process (`heap`: three 32 MB blocks allocated, touched and freed), the
    freed blocks stay in ASan's quarantine and the shadow becomes resident. The measured
    ratio is then 3.39x, within 1% of the paper's 3.37x.
-3. **Allocator and OS differences.** macOS and Linux differ in how freed pages are
-   returned to the OS, which is why we report the WSL2 numbers and keep the macOS bug
-   screenshots separate.
+3. **Allocator behaviour.** Freed pages are only returned to the OS lazily, which is
+   why the heap experiment measures peak RSS after the blocks have been touched and
+   released rather than at the moment of allocation.
 
 ## 3. Stack memory (C3)
 

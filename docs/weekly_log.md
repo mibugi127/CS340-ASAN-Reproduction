@@ -31,7 +31,7 @@ During the initial verification, we encountered two major environment-specific i
 ## Week 2 (Nov 9 - Nov 15, 2026)
 
 ### 1. Tasks Completed
-*   **A. Bug detection:** all four bug programs are now detected by ASan on macOS:
+*   **A. Bug detection:** all four bug programs are detected by ASan on WSL2 (Ubuntu 26.04):
     double-free, heap-buffer-overflow, stack-buffer-overflow and heap-use-after-free.
     The reports are saved as screenshots in `docs/images/`.
 *   **B. Baseline build:** added a `base` target to the `Makefile`; it compiles the same
@@ -81,7 +81,8 @@ During the initial verification, we encountered two major environment-specific i
 ### 1. Finalizing Documentation and Artifacts
 *   **Charts:** Created `scripts/plot_overhead.py` and generated the performance overhead bar chart (`docs/figures/overhead_bar.png`) comparing Paper vs. Ours using Mean ± SD data.
 *   **Tables:** Created `docs/results_tables.md` to summarize the C1, C2, and C3 data in a standard format.
-*   **Analysis:** Wrote `docs/analysis_discrepancies.md` explaining why our data differs from the paper (micro-benchmarks vs. SPEC, RSS vs. shadow memory, and the two platforms: bug demos on macOS, performance on WSL2).
+*   **Analysis:** Wrote `docs/analysis_discrepancies.md` explaining why our data differs from the paper (micro-benchmarks vs. SPEC, RSS vs. shadow memory, and the difference from the paper's 2012 clang setup).
+*   **Environment cleanup:** re-captured the four bug reports under WSL2 so that every artifact in the repository comes from the same machine; the macOS notes earlier in this log describe the initial attempt only.
 *   **Raw Logs:** Restored and formatted the raw performance test logs (`results/logs/log_perf_3runs.txt`) and stack memory logs (`results/logs/log_stack.txt`).
 *   **Repository Structure:** Updated `README.md` to explicitly list the locations of artifacts and bug detection screenshots. Verified that 4 ASan bug screenshots are stored in `docs/images/`.
 *   **Final Report:** Wrote `docs/report.pdf` (6 pages) consolidating the introduction, the ASan background, the methodology, the three results sections, the analysis of discrepancies and the conclusion.

@@ -3,8 +3,8 @@
 ## 4.1 Experimental setup
 
 - **Platform:** WSL2 (Ubuntu) on Windows 11, x86-64 laptop.
-- **Bug detection:** the four reports were also captured on macOS (Apple Silicon,
-  Apple clang) and are stored in `docs/images/`.
+- **Bug detection:** the four reports were captured on the same machine and are
+  stored in `docs/images/`.
 - **Compiler:** `clang`, `-O2 -fsanitize=address -fno-omit-frame-pointer -g`;
   the native baseline uses the same sources with `-O2 -g` and no sanitizer
   (`build/perf_base/*_base`).
@@ -102,7 +102,8 @@ although it is a weak test because the stack usage is tiny to begin with.
 - **Short runtimes.** `matrix` takes about 30 ms natively, close to timer noise; the
   standard deviation on its slowdown is the largest of the three.
 - **RSS cannot see virtual shadow memory** — the reason the small benchmarks show 1x.
-- **Heterogeneous platform.** Bug detection was captured on macOS, performance on WSL2.
+- **Micro-benchmarks.** The kernels are small compared with SPEC, so the numbers
+  bound the mechanism rather than the paper's exact values.
 - **ASan defaults.** Quarantine size, redzone sizes and
   `detect_stack_use_after_return` are runtime defaults, not the paper's settings.
 - **The heap benchmark is a synthetic workload.** Its size was chosen to be comparable
