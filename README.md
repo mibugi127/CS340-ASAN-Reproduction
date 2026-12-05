@@ -147,3 +147,21 @@ docker run -it --rm asan-repro
 | C3 stack | largely unaffected | 0% change | Consistent (one small probe) |
 
 See `docs/analysis_discrepancies.md` for why C1 is lower than the paper's value.
+
+## Extension: the memory ratio depends on the quarantine size
+
+We changed one factor only, `ASAN_OPTIONS=quarantine_size_mb`, on the heap workload
+(three 32 MB blocks, allocated, touched and freed). Native peak RSS is 33.4 MB.
+
+| quarantine_size_mb | ASan peak RSS (MB) | Ratio |
+|---|---|---|
+| 64 | 76.9 | 2.30x |
+| 256 (default) | 113.1 | 3.39x |
+| 1024 | 113.1 | 3.38x |
+
+The quarantine keeps at most a fixed amount of freed memory: at 64 MB only one freed
+block is retained, at 256 MB two are retained, and beyond that nothing changes because
+there are no more freed blocks to keep. So the paper's 3.37x is not a constant; it holds
+when the quarantine is large relative to the program's allocation.
+
+Raw data: `results/extension_quarantine.csv`. Full discussion: Section 6 of `docs/report.pdf`.
